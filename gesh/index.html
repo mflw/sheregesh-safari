@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#0665bb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>GESH — Powder Run</title>
+  <meta name="description" content="Фрирайд в Шерегеше. Маневрируй между елями, обгоняй лыжников и побей рекорд чата.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="GESH — Powder Run">
+  <meta property="og:description" content="Сколько метров ты проедешь в пухляке Шерегеша? Соревнуйся с друзьями в Telegram.">
+  <meta property="og:url" content="https://mflw.github.io/sheregesh-safari/gesh/">
+  <meta property="og:image" content="https://mflw.github.io/sheregesh-safari/gesh/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Сноубордист в жёлтой куртке в повороте над заснеженной долиной Шерегеша">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mflw.github.io/sheregesh-safari/gesh/preview.jpg">
+  <meta name="referrer" content="no-referrer">
+  <meta name="gesh-ranking" content="https://lzrtmytbcbqurrlvvxkm.supabase.co/functions/v1/gesh-ranking">
+  <script>
+    if (location.hash.includes('tgWebAppData=')) {
+      const sdk = document.createElement('script')
+      sdk.src = 'https://telegram.org/js/telegram-web-app.js?65'
+      document.head.append(sdk)
+    }
+  </script>
+  <link rel="icon" href="./mark.svg">
+  <script type="module" crossorigin src="./assets/index-DHRxY4L5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cv5eueOu.css">
+</head>
+<body data-mode="loading">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="m16 10 5 5m0-5-5 5"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><path d="M7.5 8a4.5 4 0 0 1 9-.5c0 4.5-4.5 3.5-4.5 7m0 4.5v.1" stroke-width="2.7"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="4.3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4.5q0-2.7 2.3-1.4l13 7.5q2.4 1.4 0 2.8l-13 7.5Q5 22.2 5 19.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="trophy" viewBox="0 0 24 24"><path d="M6.5 3h11v5c0 6-3.1 8-5.5 8s-5.5-2-5.5-8ZM6 5H2.5c0 5 1.5 7 5 7M18 5h3.5c0 5-1.5 7-5 7M12 16v4m-4 1h8"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6" stroke-width="2.6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" stroke-width="2.6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <main>
+    <canvas id="mountain" aria-label="Сноубордический спуск в Шерегеше"></canvas>
+    <div class="shade"></div>
+    <header>
+      <div id="place"><svg><use href="#pin"/></svg>ШЕРЕГЕШ</div>
+      <div id="stats">
+        <div><small>Дистанция</small><span class="meter" id="metres">0</span> м</div>
+        <div><small>Скорость</small><span class="meter" id="speed">0</span> км/ч</div>
+      </div>
+      <nav>
+        <button id="ranking" class="circle" aria-label="Рейтинг чата" aria-haspopup="dialog"><svg><use href="#trophy"/></svg></button>
+        <button id="sound" class="circle" aria-label="Выключить звук"><svg><use href="#audio"/></svg></button>
+        <button id="how" class="circle" aria-label="Как играть"><svg><use href="#help"/></svg></button>
+        <button id="stop" class="circle" aria-label="Пауза"><svg><use href="#pause"/></svg></button>
+        <button id="homeBtn" class="circle" aria-label="Главное меню"><svg><use href="#home"/></svg></button>
+      </nav>
+    </header>
+    <div class="logo" role="img" aria-label="GESH — Powder Run">
+      <svg viewBox="0 0 460 106" aria-hidden="true">
+        <g transform="translate(24 2) skewX(-13)" fill="currentColor" stroke="none">
+          <path d="M20 0H106V23H34L29 28V73L34 78H77V62H54V42H106V88L92 102H17L0 85V20Z"/>
+          <path d="M116 0H212V23H146V39H204V62H146V79H211V102H116Z"/>
+          <path d="M236 0H326V23H254L251 26V38L255 41H307L323 54V85L306 102H219V79H290L294 75V65L290 62H237L221 47V16Z"/>
+          <path d="M336 0H366V39H405V0H435V102H405V63H366V102H336Z"/>
+        </g>
+      </svg>
+      <div class="subtitle"><i></i>POWDER RUN<i></i></div>
+    </div>
+    <div id="result">
+      <h1 id="summary"></h1>
+      <div id="finalScore"><span id="distance">0</span> м</div>
+      <p id="details"></p>
+    </div>
+    <div id="tips" aria-hidden="true">
+      <span><svg><use href="#chevron"/></svg>Удерживай</span>
+      <span>Удерживай<svg><use href="#chevron"/></svg></span>
+    </div>
+    <div id="callout" hidden role="status"><svg><use href="#chevron"/></svg><span></span></div>
+    <div id="fps"></div>
+    <div id="beat"><svg><use href="#trophy"/></svg>Новый рекорд</div>
+    <div id="action">
+      <div id="loading" role="status">Готовим склон</div>
+      <button id="go" class="primary"><svg><use href="#play"/></svg><span>Начать спуск</span></button>
+      <button id="record" aria-haspopup="dialog"><svg><use href="#trophy"/></svg><span>Рекорд</span> <b>0 м</b><span id="standing" aria-live="polite"></span><svg><use href="#chevron"/></svg></button>
+    </div>
+    <div class="impact"></div>
+  </main>
+  <dialog id="leaders" aria-labelledby="leadersTitle">
+    <button id="dismiss" class="circle" aria-label="Закрыть рейтинг"><svg><use href="#close"/></svg></button>
+    <div class="league"><svg><use href="#trophy"/></svg> POWDER RUN</div>
+    <h2 id="leadersTitle">Рейтинг чата</h2>
+    <p id="rankStatus" role="status"></p>
+    <ol id="standings"></ol>
+    <div id="personal"><span>Рекорд на устройстве</span><strong>0 м</strong></div>
+    <a id="invite" hidden target="_blank" rel="noopener noreferrer" href="https://t.me/share/url?url=https%3A%2F%2Ft.me%2FGeshPowderRunBot%3Fstartapp%3Dgesh">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M21.8 4.3 18.5 20c-.2 1.1-.9 1.4-1.9.9L11 16.8c-1-.7-.5-1.2 0-1.7l6.3-6.2c.4-.4.1-.7-.4-.4L8 14.2c-.7.4-1.1.4-1.8.2l-4.1-1.3c-1-.3-1-1 .2-1.5L20 3.4c1.1-.5 2-.2 1.8.9Z"/></svg>
+      Поделиться в Telegram
+    </a>
+    <button id="refresh" class="primary">Обновить</button>
+  </dialog>
+  <dialog id="instructions">
+    <button id="back" class="circle" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+    <h2>Как играть</h2>
+    <div class="guide"><span>‹</span><strong>Лево</strong><strong>Право</strong><span>›</span></div>
+    <p>Удерживай левую или правую половину экрана, чтобы войти в поворот. Отпусти, чтобы ехать прямо по текущему курсу. Для смены направления нажми с другой стороны. В гору доска быстро теряет скорость.</p>
+    <p>На голубом льду начинай поворот заранее. Перед перегибом выбери направление для вылета. В воздухе доска сохраняет курс.</p>
+    <p>Объезжай ели, лыжников и ратраки. Если остановишься у группы с гидом, спуск закончится без падения.</p>
+    <p>В главном меню проведи по райдеру, чтобы рассмотреть экипировку.</p>
+    <p class="keys">На клавиатуре используй ← и → или A и D. Нажми пробел для паузы.</p>
+    <label class="pref">Камера подальше<input id="far" type="checkbox" role="switch"></label>
+    <label class="pref">Показывать FPS<input id="rate" type="checkbox" role="switch"></label>
+    <button id="ok" class="primary">Понятно</button>
+  </dialog>
+</body>
+</html>
