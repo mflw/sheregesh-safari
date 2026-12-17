@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="1797494530393">
+<html lang="ru" data-build="1797524849718">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -30,8 +30,8 @@
     }
   </script>
   <link rel="icon" href="./mark.svg">
-  <script type="module" crossorigin src="./assets/index-I-XIzE9a.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BzZe0Ra-.css">
+  <script type="module" crossorigin src="./assets/index-DC-17IW9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dcyb67u2.css">
 </head>
 <body data-mode="loading">
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
@@ -51,7 +51,7 @@
     <canvas id="mountain" aria-label="Сноубордический спуск в Шерегеше"></canvas>
     <div class="shade"></div>
     <header>
-      <div id="place"><svg><use href="#pin"/></svg>ШЕРЕГЕШ<span id="version">v1.1.0</span></div>
+      <div id="place"><svg><use href="#pin"/></svg>ШЕРЕГЕШ<span id="version">v1.2.0</span></div>
       <div id="stats">
         <div><small>Дистанция</small><span class="meter" id="metres">0</span> м</div>
         <div><small>Скорость</small><span class="meter" id="speed">0</span> км/ч</div>
@@ -85,6 +85,8 @@
       <span>Удерживай<svg><use href="#chevron"/></svg></span>
     </div>
     <div id="callout" hidden role="status"><svg><use href="#chevron"/></svg><span></span></div>
+    <div id="trail" hidden></div>
+    <div id="charge" hidden><span>Отпусти для прыжка</span><i></i></div>
     <div id="fps"></div>
     <div id="beat"><svg><use href="#trophy"/></svg>Новый рекорд</div>
     <div id="action">
@@ -111,11 +113,13 @@
     <button id="back" class="circle" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
     <h2>Как играть</h2>
     <div class="guide"><span>‹</span><strong>Лево</strong><strong>Право</strong><span>›</span></div>
-    <p>Удерживай левую или правую половину экрана, чтобы войти в поворот. Отпусти, чтобы ехать прямо по текущему курсу. Для смены направления нажми с другой стороны. В гору доска быстро теряет скорость.</p>
-    <p>На голубом льду начинай поворот заранее. Перед перегибом выбери направление для вылета. В воздухе доска сохраняет курс.</p>
-    <p>Объезжай ели, лыжников и ратраки. Если остановишься у группы с гидом, спуск закончится без падения.</p>
+    <p>Держи палец слева или справа для поворота. Отпусти, чтобы сохранить курс. В гору доска теряет скорость.</p>
+    <p><b>Прыжок.</b> Тапни двумя пальцами по разным половинам экрана. Для высокого прыжка удерживай оба пальца и отпусти, когда заполнится шкала.</p>
+    <p>На льду начинай поворот заранее. В воздухе доска сохраняет курс.</p>
+    <p>Объезжай деревья, людей и ратраки. Перепрыгивай брёвна, камни и провалы.</p>
+    <p>Каждые 2,5 км можно свернуть на синюю трассу без прыжков. Внизу у посёлка заезд закончится. Чтобы ехать дальше, сверни в лес между сетками.</p>
     <p>В главном меню проведи по райдеру, чтобы рассмотреть экипировку.</p>
-    <p class="keys">На клавиатуре используй ← и → или A и D. Нажми пробел для паузы.</p>
+    <p class="keys">На клавиатуре используй ← и → или A и D. Для прыжка зажми и отпусти ↑ или W. Пробел ставит игру на паузу.</p>
     <label class="pref">Камера подальше<input id="far" type="checkbox" role="switch"></label>
     <label class="pref">Показывать FPS<input id="rate" type="checkbox" role="switch"></label>
     <button id="ok" class="primary">Понятно</button>
