@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-build="1797494530393">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -30,8 +30,8 @@
     }
   </script>
   <link rel="icon" href="./mark.svg">
-  <script type="module" crossorigin src="./assets/index-CVs7IOHX.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cv5eueOu.css">
+  <script type="module" crossorigin src="./assets/index-I-XIzE9a.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BzZe0Ra-.css">
 </head>
 <body data-mode="loading">
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
@@ -51,7 +51,7 @@
     <canvas id="mountain" aria-label="Сноубордический спуск в Шерегеше"></canvas>
     <div class="shade"></div>
     <header>
-      <div id="place"><svg><use href="#pin"/></svg>ШЕРЕГЕШ</div>
+      <div id="place"><svg><use href="#pin"/></svg>ШЕРЕГЕШ<span id="version">v1.1.0</span></div>
       <div id="stats">
         <div><small>Дистанция</small><span class="meter" id="metres">0</span> м</div>
         <div><small>Скорость</small><span class="meter" id="speed">0</span> км/ч</div>
@@ -120,5 +120,76 @@
     <label class="pref">Показывать FPS<input id="rate" type="checkbox" role="switch"></label>
     <button id="ok" class="primary">Понятно</button>
   </dialog>
+  <script>// Embedded in the production HTML so a cached page can check for releases
+// independently of the hashed game bundle. Never send Telegram's URL fragment.
+;(()=>{
+  const current=Number(document.documentElement.dataset.build)
+  const body=document.body
+  let latest=current, checking=false, switching=false, lastCheck=0, resultUntil=0
+
+  function safeToSwitch(){
+    if(document.hidden || body.hasAttribute('data-saving') || document.querySelector('dialog[open]'))return false
+    const mode=body.dataset.mode
+    return mode==='loading'||mode==='menu'||(mode==='over' && Date.now()>=resultUntil)
+  }
+
+  async function fresh(path){
+    const controller=new AbortController()
+    const timer=setTimeout(()=>controller.abort(),6000)
+    try{
+      const response=await fetch(path,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})
+      if(response.ok)return await response.text()
+    }finally{clearTimeout(timer)}
+  }
+
+  async function apply(){
+    if(switching || latest<=current || !safeToSwitch())return
+    const target=latest
+    const url=new URL(location.href)
+    if(url.searchParams.get('geshBuild')===String(target))return
+    url.searchParams.set('geshBuild',target)
+    switching=true
+    try{
+      // GitHub Pages can serve the manifest and HTML from different caches.
+      // Wait until the new entry point is actually available before navigating.
+      const page=await fresh(url.pathname+'?geshBuild='+target)
+      if(page?.includes('data-build="'+target+'"') && safeToSwitch()){
+        location.replace(url.href)
+        return
+      }
+    }catch{} // Stay on the working version if the connection drops.
+    switching=false
+  }
+
+  async function check(){
+    if(document.hidden || checking || switching)return
+    checking=true
+    lastCheck=Date.now()
+    try{
+      const {build}=JSON.parse(await fresh('./version.json?t='+lastCheck))
+      if(Number.isSafeInteger(build) && build>latest)latest=build
+      apply()
+    }catch{} // An offline or incomplete release must not block playing.
+    finally{checking=false}
+  }
+
+  new MutationObserver(()=>{
+    const finished=body.dataset.mode==='over' && !resultUntil
+    if(finished){
+      resultUntil=Date.now()+5000
+      setTimeout(apply,5000)
+    }else if(body.dataset.mode!=='over')resultUntil=0
+    if((finished || safeToSwitch()) && Date.now()-lastCheck>10000)check()
+    else apply()
+  }).observe(body,{attributes:true,attributeFilter:['data-mode','data-saving']})
+  document.addEventListener('close',apply,true)
+  document.addEventListener('visibilitychange',check)
+  window.addEventListener('pageshow',e=>{if(e.persisted)check()})
+  window.addEventListener('online',check)
+  window.addEventListener('gesh:active',check)
+  setInterval(check,60000)
+  check()
+})()
+</script>
 </body>
 </html>
