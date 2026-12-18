@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="1797621544428">
+<html lang="ru" data-build="1797623195959">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -30,8 +30,8 @@
     }
   </script>
   <link rel="icon" href="./mark.svg">
-  <script type="module" crossorigin src="./assets/index-CA-NGuU-.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Buc84v3w.css">
+  <script type="module" crossorigin src="./assets/index-Czq8Z58r.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CQb-Rj19.css">
 </head>
 <body data-mode="loading">
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
@@ -55,7 +55,7 @@
     <canvas id="mountain" aria-label="Фрирайд в Шерегеше"></canvas>
     <div class="shade"></div>
     <header>
-      <div id="place"><svg><use href="#pin"/></svg>ШЕРЕГЕШ<span id="version">v1.7.1</span></div>
+      <div id="place"><svg><use href="#pin"/></svg>ШЕРЕГЕШ<span id="version">v1.7.2</span></div>
       <div id="stats">
         <div><small>Дистанция</small><span class="meter" id="metres">0</span> м</div>
         <div><small>Скорость</small><span class="meter" id="speed">0</span> км/ч</div>
@@ -90,14 +90,11 @@
       <div id="finalScore"><span id="distance">0</span> м</div>
       <p id="details"></p>
     </div>
-    <div id="tips" aria-hidden="true">
-      <span><svg><use href="#chevron"/></svg>Удерживай</span>
-      <span>Удерживай<svg><use href="#chevron"/></svg></span>
-    </div>
     <div id="callout" hidden role="status"><svg><use href="#chevron"/></svg><span></span></div>
     <div id="trail" hidden></div>
     <div id="charge" hidden><span>Отпусти оба для прыжка</span><i></i></div>
     <div id="badge" hidden role="status"><svg><use href="#trophy"/></svg><b></b><span></span></div>
+    <ul class="moves" id="tips" aria-live="polite" aria-atomic="true"></ul>
     <div id="fps"></div>
     <div id="beat"><svg><use href="#trophy"/></svg>Новый рекорд</div>
     <div id="action">
@@ -121,13 +118,43 @@
     </a>
     <button id="refresh" class="primary">Обновить</button>
   </dialog>
-  <dialog id="instructions">
+  <dialog id="instructions" aria-labelledby="controlsTitle">
     <button id="back" class="circle" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
-    <h2>Как играть</h2>
-    <div class="guide"><span>‹</span><strong>Лево</strong><strong>Право</strong><span>›</span></div>
-    <p><b>Поворот.</b> Держи палец слева или справа. Отпусти, чтобы сохранить курс.</p>
-    <p><b>Торможение.</b> Резко смахни влево или вправо.</p>
-    <p><b>Прыжок.</b> Тапни двумя пальцами по разным половинам экрана. Чтобы прыгнуть выше, зажми обе стороны и отпусти одновременно.</p>
+    <h2 id="controlsTitle">Как играть</h2>
+    <ul class="moves">
+      <li data-keys="← →" data-action="Удерживай стрелку">
+        <svg viewBox="0 0 72 46" aria-hidden="true">
+          <path class="split" d="M36 5v36"/>
+          <path d="m13 17-6 6 6 6m46-12 6 6-6 6"/>
+          <circle class="touch hold" cx="23" cy="23" r="6"/>
+        </svg>
+        <div><strong>Поворот</strong>Удерживай слева или справа<span class="more">. Отпусти, чтобы сохранить курс.</span></div>
+      </li>
+      <li data-keys="↑" data-action="Нажми и отпусти">
+        <svg viewBox="0 0 72 46" aria-hidden="true">
+          <circle cx="21" cy="23" r="11" opacity=".6"/>
+          <circle class="touch twice" cx="21" cy="23" r="6"/>
+          <text x="38" y="29">×2</text>
+        </svg>
+        <div><strong>Прыжок</strong>Двойной тап одним пальцем<span class="more">. Или коснись обеих сторон сразу.</span></div>
+      </li>
+      <li data-keys="Q E" data-action="Нажми Q или E">
+        <svg viewBox="0 0 72 46" aria-hidden="true">
+          <path d="M16 23h43m-8-8 8 8-8 8"/>
+          <circle class="touch flick" cx="15" cy="23" r="6"/>
+        </svg>
+        <div><strong>Торможение</strong>Резко смахни влево или вправо</div>
+      </li>
+      <li>
+        <svg viewBox="0 0 72 46" aria-hidden="true">
+          <path class="split" d="M36 5v36"/>
+          <path d="M18 18V8m-5 5 5-5 5 5m31 5V8m-5 5 5-5 5 5"/>
+          <circle class="touch lift" cx="18" cy="31" r="6"/>
+          <circle class="touch lift" cx="54" cy="31" r="6"/>
+        </svg>
+        <div><strong>Высокий прыжок</strong>Зажми обе стороны и отпусти одновременно</div>
+      </li>
+    </ul>
     <p><b>В полёте</b> нажми слева или справа, чтобы повернуть <span id="airGear">доску</span>.</p>
     <p class="keys">← → или A и D — поворот. Q и E — торможение. ↑ или W — прыжок. Пробел — пауза.</p>
     <label class="pref">Камера подальше<input id="far" type="checkbox" role="switch"></label>
