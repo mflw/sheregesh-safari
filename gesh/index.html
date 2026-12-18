@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="1797579902575">
+<html lang="ru" data-build="1797611557558">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>GESH — Powder Run</title>
-  <meta name="description" content="Фрирайд в Шерегеше. Маневрируй между елями, обгоняй лыжников и побей рекорд чата.">
+  <meta name="description" content="Фрирайд в Шерегеше на лыжах и сноуборде. Маневрируй между елями и побей рекорд чата.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="GESH — Powder Run">
@@ -30,11 +30,13 @@
     }
   </script>
   <link rel="icon" href="./mark.svg">
-  <script type="module" crossorigin src="./assets/index-MB2Cy6tR.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DlBjomd0.css">
+  <script type="module" crossorigin src="./assets/index-RVJqJYaB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BsXfqHaD.css">
 </head>
 <body data-mode="loading">
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
+    <symbol id="deck" viewBox="0 0 24 24"><path d="M5 16 15 4c4-5 10 0 6 5L10 21c-4 4-10-1-5-5Z" fill="currentColor" stroke="none"/><path stroke="#183451" d="m10 11 4 3m-7 0 4 3"/></symbol>
+    <symbol id="skis" viewBox="0 0 24 24"><path d="m2 18 12-14c2-2 4-2 4-2s.2 2-1.6 4L4.6 20Zm6 2 12-14c1.3-1.4 3-1.6 3-1.6s.4 2-1 3.8l-11.6 14Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
     <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
     <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="m16 10 5 5m0-5-5 5"/></symbol>
@@ -48,10 +50,10 @@
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   </svg>
   <main>
-    <canvas id="mountain" aria-label="Сноубордический спуск в Шерегеше"></canvas>
+    <canvas id="mountain" aria-label="Фрирайд в Шерегеше"></canvas>
     <div class="shade"></div>
     <header>
-      <div id="place"><svg><use href="#pin"/></svg>ШЕРЕГЕШ<span id="version">v1.5.0</span></div>
+      <div id="place"><svg><use href="#pin"/></svg>ШЕРЕГЕШ<span id="version">v1.6.0</span></div>
       <div id="stats">
         <div><small>Дистанция</small><span class="meter" id="metres">0</span> м</div>
         <div><small>Скорость</small><span class="meter" id="speed">0</span> км/ч</div>
@@ -74,6 +76,11 @@
         </g>
       </svg>
       <div class="subtitle"><i></i>POWDER RUN<i></i></div>
+    </div>
+    <div id="selector" role="group" aria-label="Выбор райдера">
+      <div id="riderName"><svg aria-hidden="true"><use id="gear" href="#deck"/></svg><span id="discipline" aria-live="polite"></span></div>
+      <button class="circle" id="prevRider" aria-label="Предыдущий райдер"><svg><use href="#chevron"/></svg></button>
+      <button class="circle" id="nextRider" aria-label="Следующий райдер"><svg><use href="#chevron"/></svg></button>
     </div>
     <div id="result">
       <h1 id="summary"></h1>
@@ -114,14 +121,14 @@
     <button id="back" class="circle" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
     <h2>Как играть</h2>
     <div class="guide"><span>‹</span><strong>Лево</strong><strong>Право</strong><span>›</span></div>
-    <p>Держи палец слева или справа для поворота. Отпусти, чтобы сохранить курс. В гору доска теряет скорость.</p>
-    <p><b>Торможение.</b> Быстро смахни одним пальцем влево или вправо. Райдер развернёт доску поперёк движения и сбросит скорость. На льду тормози раньше.</p>
+    <p>Держи палец слева или справа для поворота. Отпусти, чтобы сохранить курс. На подъёме скорость падает.</p>
+    <p><b>Торможение.</b> Быстро смахни одним пальцем влево или вправо. Райдер встанет поперёк движения и сбросит скорость. На льду тормози раньше.</p>
     <p><b>Прыжок.</b> Тапни двумя пальцами по разным половинам экрана. Для высокого прыжка зажми обе стороны и отпусти одновременно, когда заполнится шкала. Оставь один палец на экране, чтобы сразу войти в поворот.</p>
-    <p><b>В полёте</b> нажми слева или справа, чтобы повернуть доску. Отпусти, чтобы выровнять её. Траектория полёта сохранится.</p>
-    <p>На поляне можно вылететь с кикера с синей кромкой. За чистый перелёт через лыжника, ратрак или группу получишь ачивку.</p>
+    <p><b>В полёте</b> нажми слева или справа, чтобы повернуть <span id="airGear">доску</span>. Отпусти, чтобы выровнять <span id="levelGear">её</span>. Траектория полёта сохранится.</p>
+    <p>На поляне можно вылететь с кикера с синей кромкой. За чистый перелёт через встречного райдера, ратрак или группу получишь ачивку.</p>
     <p>Объезжай деревья, людей и ратраки. Перепрыгивай брёвна, камни и провалы. На льду начинай поворот заранее.</p>
     <p>Каждые 2,5 км можно свернуть на синюю трассу без прыжков. Внизу у посёлка заезд закончится. Чтобы ехать дальше, сверни в лес между сетками.</p>
-    <p>В главном меню проведи по райдеру, чтобы рассмотреть экипировку.</p>
+    <p>В меню смахни влево или вправо, чтобы сменить райдера. Для осмотра экипировки задержи палец на полсекунды и веди в сторону.</p>
     <p class="keys">Поворачивай стрелками ← и → или A и D. Для торможения нажми Q или E. Для прыжка зажми и отпусти ↑ или W. Пробел ставит игру на паузу.</p>
     <label class="pref">Камера подальше<input id="far" type="checkbox" role="switch"></label>
     <label class="pref">Показывать FPS<input id="rate" type="checkbox" role="switch"></label>
