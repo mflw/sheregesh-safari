@@ -763,7 +763,7 @@ const rev14 = (() => {
   rule(s=>s.compact?[dx,0,dz]:null,[216,240],[22070,22094]);
   rule(s=>s.compact?[.462,0,dz]:null,[264,288],[22118,22262],[68901,69509],[248649,250237]);
   rule(s=>s.compact?{stretch:4.735,to:5.197,stop:6.126,dz}:null,[240,264],[22094,22118]);
-  rule(s=>s.compact?{stretch:4,to:3.34,stop:.05,dx}:null,[168,192],[22022,22046]);
+  rule(s=>s.compact?{stretch:4,to:3.34,stop:.05,base:.21,dx}:null,[168,192],[22022,22046]);
   rule(s=>s.compact?{stretch:4.012,to:4.012+bedMove,stop:2.42}:null,[192,216],[22046,22070]);
   rule(s=>s.compact?[0,0,bedMove]:null,[69509,70117],[250237,251825],[312,336],[22286,22430]);
   rule(s=>s.compact?{stretch:4.895,to:4.895+bedMove,stop:5.10,base:closetMove}:null,[288,312],[22262,22286]);
@@ -819,6 +819,13 @@ const rev14 = (() => {
     ball(3.622,.755,.938,.093,.122,.088,0xb16c42,'fabric');
     ball(3.622,.876,.938,.096,.094,.094,0xbf824d,'fabric');
     for(let x of [3.56,3.683]){ball(x,.943,.934,.038,.04,.027,0xb16c42);ball(x,.895,1.005,.011,.011,.012,onyx)}
+    for(let d of [-1,1]){
+      tube([3.622+.065*d,.788,.947],[3.622+.121*d,.701,1.005],.04,0xac6840,0,14,.034,'fabric');
+      ball(3.622+.072*d,.663,1.022,.052,.054,.084,0xac6840,'fabric');
+      ball(3.622+.072*d,.663,1.094,.034,.035,.017,0xeca875,'fabric')
+    }
+    ball(3.622,.853,1.021,.053,.041,.03,0xf3cb98,'fabric');
+    ball(3.622,.865,1.049,.016,.013,.008,onyx);
     for(let j=0;j<3;j++)cyl(4.799,.013+j*.002,2.273,.54-.065*j,.011,[rust,linen,0xd2a872][j],0,46,'fabric')
   });
   // Speakers. Build a real recessed cone behind an annular surround. Its aperture
@@ -1195,7 +1202,7 @@ const rev14 = (() => {
    if(i===10&&s.flipped)return [3.02759-.661+sofaShift(s),2.094,Math.PI/2,.016];
    if(i===12)return [4.06,6.478,-3.123,-.336];
    if(i===6)return [4.022,6.479,-2.681,-.31];
-   if(i===5)return [7.771,6.86,-3.083,-.482];
+   if(i===5)return [7.771,6.82,-3.028,-.452];
    if(i===4)return [8.102,5.397,Math.PI/2,-.13];
    if(i===15)return [7.03,5.407,Math.PI/2,-.145];
    if(i===20)return [7.717,5.345,-1.748,-.227];
@@ -1204,14 +1211,14 @@ const rev14 = (() => {
    if(i===23&&!(island(s)&&s.island===2))return [1.223,5.665,3.04,-.70];
    if(i===24)return [7.735,7.11,2.046,-.192];
    if(s.compact){
-     if(i===2)return [4.788,2.996,.058,-.291];
+     if(i===2)return [4.816,2.919,.073,-.303];
      if(i===14)return [4.651,2.225,-.795,-.272];
      if(i===3||i===16)return [6.613,3.895,-.583,i===16?-.529:-.258];
      if(i===18)return [4.871,2.463,1.671,-.261];
      if(i===7)return [4.064,5.757,-.315,-.119]
    }
    if(island(s)){
-     if(i===1||i===19)return [3.96,5.621,.988,-.346];
+     if(i===1||i===19)return [3.936,5.568,.988,-.346];
      if(i===23)return [2.543,5.465,.176,-.70]
    }
  }
@@ -1250,6 +1257,7 @@ const rev14 = (() => {
       19: [2.471, 5.21, .26, -.21]
     };
   function Hc(i, e, t = !1) {
+    if(!t&&E&&rev14.island(E)&&i<4.18&&e>3.625&&e<5.96)return 1;
     if(!t&&E?.compact){
       if(e<3.29)return i<3.3442?0:i<6.12607?2:3;
       if(e<4.35)return i>6.126?3:i<3.345?e<3.96?0:1:7;
@@ -4702,18 +4710,4 @@ uniform float opacity;
 #include <map_pars_fragment>
 #include <alphamap_pars_fragment>
 #include <alphatest_pars_fragment>
-#include <alphahash_pars_fragment>
-#include <aomap_pars_fragment>
-#include <lightmap_pars_fragment>
-#include <emissivemap_pars_fragment>
-#include <gradientmap_pars_fragment>
-#include <fog_pars_fragment>
-#include <bsdfs>
-#include <lights_pars_begin>
-#include <normal_pars_fragment>
-#include <lights_toon_pars_fragment>
-#include <shadowmap_pars_fragment>
-#include <bumpmap_pars_fragment>
-#include <normalmap_pars_fragment>
-#include <logdepthbuf_pars_fragment>
-#include <clippi
+#include <alphahash_pars

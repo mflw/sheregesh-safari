@@ -12,8 +12,8 @@ button{color:#28231f;background:#fff7ed;border:none;border-radius:22px;padding:1
 <script>
 (async()=>{
  const root='./data/v6/',status=document.getElementById('status'),progress=document.getElementById('progress');
- const paths=['./design/catalog.json','./data/v8/tour-00.txt','./data/v8/tour-01.txt','./data/v8/tour-02.txt',...Array.from({length:31},(_,i)=>root+'part-'+String(i).padStart(2,'0')+'.txt')];
- const lengths=[0, 395000, 395000, 381323];
+ const paths=['./design/catalog.json','./data/v8/tour-00.txt?rev=2','./data/v8/tour-01.txt?rev=2','./data/v8/tour-02.txt?rev=2',...Array.from({length:31},(_,i)=>root+'part-'+String(i).padStart(2,'0')+'.txt')];
+ const lengths=[0, 395000, 395000, 381809];
  let done=0,next=0,files=[],failed=false;
  async function get(i){
   for(let tries=0;tries<3;tries++){
