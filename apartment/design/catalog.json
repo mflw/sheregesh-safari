@@ -386,6 +386,126 @@
           "name": "Тёмный клинкер",
           "color": "62423d",
           "texture": "bond"
+        },
+        {
+          "name": "Мокрый асфальт",
+          "color": "414348",
+          "texture": "lime"
+        },
+        {
+          "name": "Бетон",
+          "color": "aaa8a5",
+          "texture": "lime"
+        },
+        {
+          "name": "Тёплый бетон",
+          "color": "b8afa6",
+          "texture": "lime"
+        },
+        {
+          "name": "Серый кварц",
+          "color": "888789",
+          "texture": "lime"
+        },
+        {
+          "name": "Песчаник",
+          "color": "c4ad95",
+          "texture": "lime"
+        },
+        {
+          "name": "Слоновая кость",
+          "color": "e3d8c8",
+          "texture": "lime"
+        },
+        {
+          "name": "Мокко",
+          "color": "70594d",
+          "texture": "lime"
+        },
+        {
+          "name": "Тёмный шоколад",
+          "color": "503b34",
+          "texture": "lime"
+        },
+        {
+          "name": "Кофейный",
+          "color": "887363",
+          "texture": "lime"
+        },
+        {
+          "name": "Терракота",
+          "color": "a85f48",
+          "texture": "lime"
+        },
+        {
+          "name": "Кирпичная пыль",
+          "color": "b58370",
+          "texture": "lime"
+        },
+        {
+          "name": "Бордо",
+          "color": "673642",
+          "texture": "lime"
+        },
+        {
+          "name": "Бордовый бархат",
+          "color": "502632",
+          "texture": "lime"
+        },
+        {
+          "name": "Пыльная роза",
+          "color": "ac8584",
+          "texture": "lime"
+        },
+        {
+          "name": "Сланцевый синий",
+          "color": "566477",
+          "texture": "lime"
+        },
+        {
+          "name": "Стальной синий",
+          "color": "758396",
+          "texture": "lime"
+        },
+        {
+          "name": "Глубокий индиго",
+          "color": "30394f",
+          "texture": "lime"
+        },
+        {
+          "name": "Сине-серый",
+          "color": "687078",
+          "texture": "lime"
+        },
+        {
+          "name": "Тёмная бирюза",
+          "color": "35585c",
+          "texture": "lime"
+        },
+        {
+          "name": "Приглушённая охра",
+          "color": "ab8653",
+          "texture": "lime"
+        },
+        {
+          "name": "Медная патина",
+          "color": "785749",
+          "texture": "bond"
+        },
+        {
+          "name": "Красный кирпич",
+          "color": "a65f49",
+          "texture": "bond"
+        },
+        {
+          "name": "Серый кирпич",
+          "color": "858386",
+          "texture": "bond"
+        },
+        {
+          "name": "Угольный кирпич",
+          "color": "45454a",
+          "texture": "bond"
         }
       ]
     },
