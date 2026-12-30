@@ -246,8 +246,8 @@ button:disabled, label:has(input:disabled){opacity:.42;cursor:default}
 </defs></svg>
 <canvas id="scene" tabindex="0" aria-label="Прогулка по квартире от первого лица"></canvas>
 <div id="load"><div class="word">NAMETKIN TOWER</div>
-<div class="loadtitle">Намёткина, 10</div>
-<div class="unit">Квартира № 62 <span>·</span> 5 этаж</div>
+<div class="loadtitle">Виртуальная квартира</div>
+<div class="unit">Прогулка по квартире</div>
 <div class="line"><i id="progress" class="fetching"></i></div><div id="state" role="status">Загружаем квартиру</div>
 <noscript>Для прогулки открой страницу в браузере с JavaScript.</noscript>
 <div id="recover" hidden><button id="retry">Повторить</button><button id="switch">Запуск без WebGL</button></div>
