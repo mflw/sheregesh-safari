@@ -1,0 +1,1083 @@
+{
+  "palettes": [
+    {
+      "name": "Графит и орех",
+      "values": {
+        "walls": "c9c4c0",
+        "floor": "bb9a82",
+        "wood": "996c51",
+        "doors": "7c6157",
+        "curtain": "b9aba1",
+        "iron": "89674e",
+        "sofa": "b9aba1",
+        "feature": "565458",
+        "rug": "f2ebe5",
+        "pillow": "985444",
+        "throw": "36425a",
+        "front": "292a2f",
+        "work": "a97a5d",
+        "splash": "ece6e0",
+        "tile": "878589",
+        "shade": "292a2f",
+        "stool": "98877e",
+        "panel": "98877e",
+        "head": "b9aba1",
+        "blanket": "7c6157",
+        "office": "a1694b",
+        "entry": "36425a",
+        "bench": "a1694b",
+        "bath": "898891",
+        "bathfloor": "eae3db"
+      }
+    },
+    {
+      "name": "Лён и дуб",
+      "values": {
+        "walls": "e9e3da",
+        "floor": "e2c2a2",
+        "wood": "d7b78e",
+        "doors": "b9a593",
+        "curtain": "d4c7b9",
+        "iron": "51433f",
+        "sofa": "985444",
+        "feature": "ddd6ce",
+        "rug": "fffdfa",
+        "pillow": "36425a",
+        "throw": "b9aba1",
+        "front": "39383c",
+        "work": "c9ab8c",
+        "splash": "cfaa80",
+        "tile": "cdbfb1",
+        "shade": "997154",
+        "stool": "d4c7b9",
+        "panel": "c9c4c0",
+        "head": "d4c7b9",
+        "blanket": "536278",
+        "office": "98877e",
+        "entry": "98877e",
+        "bench": "36425a",
+        "bath": "c6b7a5",
+        "bathfloor": "b8a795"
+      }
+    },
+    {
+      "name": "Чернила и медь",
+      "values": {
+        "walls": "aaa4a1",
+        "floor": "936e56",
+        "wood": "745142",
+        "doors": "514e52",
+        "curtain": "98877e",
+        "iron": "a86546",
+        "sofa": "36425a",
+        "feature": "865447",
+        "rug": "c9c9cd",
+        "pillow": "bc813d",
+        "throw": "985444",
+        "front": "36425a",
+        "work": "e6ded5",
+        "splash": "fffdf8",
+        "tile": "625d61",
+        "shade": "292a2f",
+        "stool": "a1694b",
+        "panel": "646674",
+        "head": "98877e",
+        "blanket": "70323e",
+        "office": "70323e",
+        "entry": "70323e",
+        "bench": "98877e",
+        "bath": "524f53",
+        "bathfloor": "aaa9b1"
+      }
+    }
+  ],
+  "slots": {
+    "walls": {
+      "label": "Стены",
+      "section": "Основа",
+      "choices": [
+        {
+          "name": "Жемчуг",
+          "color": "e1dcd6"
+        },
+        {
+          "name": "Известь",
+          "color": "e9e3da"
+        },
+        {
+          "name": "Дымка",
+          "color": "c9c4c0"
+        },
+        {
+          "name": "Пепел",
+          "color": "aaa4a1"
+        },
+        {
+          "name": "Тауп",
+          "color": "98877e"
+        },
+        {
+          "name": "Сланец",
+          "color": "514e52"
+        },
+        {
+          "name": "Грозовое небо",
+          "color": "646674"
+        },
+        {
+          "name": "Глина",
+          "color": "ac7563"
+        },
+        {
+          "name": "Какао",
+          "color": "7c6157"
+        }
+      ]
+    },
+    "floor": {
+      "label": "Деревянный пол",
+      "section": "Основа",
+      "choices": [
+        {
+          "name": "Дуб табачный",
+          "color": "bb9a82",
+          "texture": "floor"
+        },
+        {
+          "name": "Дуб белёный",
+          "color": "e2c6a9",
+          "texture": "floor"
+        },
+        {
+          "name": "Копчёный дуб",
+          "color": "89695a",
+          "texture": "floor"
+        },
+        {
+          "name": "Светлая ёлочка",
+          "color": "e2c2a2",
+          "texture": "parquet"
+        },
+        {
+          "name": "Орех ёлочкой",
+          "color": "bc9272",
+          "texture": "parquet"
+        },
+        {
+          "name": "Тёмная ёлочка",
+          "color": "936e56",
+          "texture": "parquet"
+        }
+      ]
+    },
+    "wood": {
+      "label": "Мебель и полки",
+      "section": "Основа",
+      "choices": [
+        {
+          "name": "Орех",
+          "color": "996c51"
+        },
+        {
+          "name": "Светлый дуб",
+          "color": "d7b78e"
+        },
+        {
+          "name": "Морёный дуб",
+          "color": "745142"
+        },
+        {
+          "name": "Мёд",
+          "color": "ba875e"
+        },
+        {
+          "name": "Кофе",
+          "color": "65473d"
+        },
+        {
+          "name": "Пепельный ясень",
+          "color": "b5a091"
+        }
+      ]
+    },
+    "doors": {
+      "label": "Двери",
+      "section": "Основа",
+      "choices": [
+        {
+          "name": "Сланец",
+          "color": "514e52"
+        },
+        {
+          "name": "Воронёная сталь",
+          "color": "292a2f"
+        },
+        {
+          "name": "Чернила",
+          "color": "36425a"
+        },
+        {
+          "name": "Какао",
+          "color": "7c6157"
+        },
+        {
+          "name": "Орех",
+          "color": "996c51"
+        },
+        {
+          "name": "Ясень",
+          "color": "b9a593"
+        },
+        {
+          "name": "Кашемир",
+          "color": "b9aba1"
+        },
+        {
+          "name": "Жемчуг",
+          "color": "e1dcd6"
+        }
+      ]
+    },
+    "curtain": {
+      "label": "Шторы",
+      "section": "Основа",
+      "choices": [
+        {
+          "name": "Кашемир",
+          "color": "b9aba1"
+        },
+        {
+          "name": "Лён",
+          "color": "d4c7b9"
+        },
+        {
+          "name": "Жемчуг",
+          "color": "e1dcd6"
+        },
+        {
+          "name": "Тауп",
+          "color": "98877e"
+        },
+        {
+          "name": "Какао",
+          "color": "7c6157"
+        },
+        {
+          "name": "Деним",
+          "color": "536278"
+        },
+        {
+          "name": "Сланец",
+          "color": "514e52"
+        }
+      ]
+    },
+    "iron": {
+      "label": "Металл",
+      "section": "Основа",
+      "choices": [
+        {
+          "name": "Патинированная бронза",
+          "color": "89674e"
+        },
+        {
+          "name": "Воронёная сталь",
+          "color": "292a2f"
+        },
+        {
+          "name": "Латунь",
+          "color": "b18b5e"
+        },
+        {
+          "name": "Медь",
+          "color": "a86546"
+        },
+        {
+          "name": "Тёмная бронза",
+          "color": "51433f"
+        },
+        {
+          "name": "Никель",
+          "color": "8a8788"
+        }
+      ]
+    },
+    "sofa": {
+      "label": "Диван",
+      "section": "Гостиная",
+      "choices": [
+        {
+          "name": "Лён",
+          "color": "d4c7b9"
+        },
+        {
+          "name": "Кашемир",
+          "color": "b9aba1"
+        },
+        {
+          "name": "Тауп",
+          "color": "98877e"
+        },
+        {
+          "name": "Уголь",
+          "color": "39383c"
+        },
+        {
+          "name": "Деним",
+          "color": "536278"
+        },
+        {
+          "name": "Чернила",
+          "color": "36425a"
+        },
+        {
+          "name": "Коньяк",
+          "color": "a1694b"
+        },
+        {
+          "name": "Терракота",
+          "color": "985444"
+        },
+        {
+          "name": "Вино",
+          "color": "70323e"
+        },
+        {
+          "name": "Жемчуг",
+          "color": "e1dcd6"
+        }
+      ]
+    },
+    "feature": {
+      "label": "Акцентная стена",
+      "section": "Гостиная",
+      "choices": [
+        {
+          "name": "Графитовая штукатурка",
+          "color": "565458",
+          "texture": "lime"
+        },
+        {
+          "name": "Дымчатый тауп",
+          "color": "96887e",
+          "texture": "lime"
+        },
+        {
+          "name": "Ночной синий",
+          "color": "414656",
+          "texture": "lime"
+        },
+        {
+          "name": "Известняк",
+          "color": "d1c5b7",
+          "texture": "lime"
+        },
+        {
+          "name": "Белёный кирпич",
+          "color": "ddd6ce",
+          "texture": "bond"
+        },
+        {
+          "name": "Обожжённый кирпич",
+          "color": "865447",
+          "texture": "bond"
+        },
+        {
+          "name": "Тёмный клинкер",
+          "color": "62423d",
+          "texture": "bond"
+        }
+      ]
+    },
+    "rug": {
+      "label": "Ковёр",
+      "section": "Гостиная",
+      "choices": [
+        {
+          "name": "Килим, коньячный",
+          "color": "f2ebe5",
+          "texture": "rug1"
+        },
+        {
+          "name": "Килим, пыльная роза",
+          "color": "d4bac0",
+          "texture": "rug1"
+        },
+        {
+          "name": "Килим, дымчатый",
+          "color": "b9c1d1",
+          "texture": "rug1"
+        },
+        {
+          "name": "Шерсть, лён",
+          "color": "fffdfa",
+          "texture": "weft"
+        },
+        {
+          "name": "Шерсть, камень",
+          "color": "c9c9cd",
+          "texture": "weft"
+        },
+        {
+          "name": "Шерсть, тауп",
+          "color": "bea795",
+          "texture": "weft"
+        }
+      ]
+    },
+    "pillow": {
+      "label": "Подушки",
+      "section": "Гостиная",
+      "choices": [
+        {
+          "name": "Терракота",
+          "color": "985444"
+        },
+        {
+          "name": "Вино",
+          "color": "70323e"
+        },
+        {
+          "name": "Чернила",
+          "color": "36425a"
+        },
+        {
+          "name": "Деним",
+          "color": "536278"
+        },
+        {
+          "name": "Уголь",
+          "color": "39383c"
+        },
+        {
+          "name": "Коньяк",
+          "color": "a1694b"
+        },
+        {
+          "name": "Шафран",
+          "color": "bc813d"
+        },
+        {
+          "name": "Кашемир",
+          "color": "b9aba1"
+        },
+        {
+          "name": "Жемчуг",
+          "color": "e1dcd6"
+        },
+        {
+          "name": "Какао",
+          "color": "7c6157"
+        }
+      ]
+    },
+    "throw": {
+      "label": "Плед и подушка",
+      "section": "Гостиная",
+      "choices": [
+        {
+          "name": "Терракота",
+          "color": "985444"
+        },
+        {
+          "name": "Вино",
+          "color": "70323e"
+        },
+        {
+          "name": "Чернила",
+          "color": "36425a"
+        },
+        {
+          "name": "Деним",
+          "color": "536278"
+        },
+        {
+          "name": "Уголь",
+          "color": "39383c"
+        },
+        {
+          "name": "Коньяк",
+          "color": "a1694b"
+        },
+        {
+          "name": "Шафран",
+          "color": "bc813d"
+        },
+        {
+          "name": "Кашемир",
+          "color": "b9aba1"
+        },
+        {
+          "name": "Жемчуг",
+          "color": "e1dcd6"
+        },
+        {
+          "name": "Какао",
+          "color": "7c6157"
+        }
+      ]
+    },
+    "front": {
+      "label": "Фасады",
+      "section": "Кухня",
+      "choices": [
+        {
+          "name": "Уголь",
+          "color": "39383c"
+        },
+        {
+          "name": "Воронёная сталь",
+          "color": "292a2f"
+        },
+        {
+          "name": "Сланец",
+          "color": "514e52"
+        },
+        {
+          "name": "Чернила",
+          "color": "36425a"
+        },
+        {
+          "name": "Вино",
+          "color": "70323e"
+        },
+        {
+          "name": "Тауп",
+          "color": "98877e"
+        },
+        {
+          "name": "Кашемир",
+          "color": "b9aba1"
+        },
+        {
+          "name": "Жемчуг",
+          "color": "e1dcd6"
+        },
+        {
+          "name": "Сталь",
+          "color": "71747c"
+        }
+      ]
+    },
+    "work": {
+      "label": "Столешница и бар",
+      "section": "Кухня",
+      "choices": [
+        {
+          "name": "Орех",
+          "color": "a97a5d",
+          "texture": "walnut"
+        },
+        {
+          "name": "Дуб",
+          "color": "c9ab8c",
+          "texture": "walnut"
+        },
+        {
+          "name": "Эспрессо",
+          "color": "80513b",
+          "texture": "walnut"
+        },
+        {
+          "name": "Светлый кварц",
+          "color": "e6ded5",
+          "texture": "quartz"
+        },
+        {
+          "name": "Дымчатый камень",
+          "color": "9e9998",
+          "texture": "quartz"
+        },
+        {
+          "name": "Чёрный кварц",
+          "color": "4a494d",
+          "texture": "quartz"
+        }
+      ]
+    },
+    "splash": {
+      "label": "Фартук",
+      "section": "Кухня",
+      "choices": [
+        {
+          "name": "Вертикальная плитка, лён",
+          "color": "ece6e0",
+          "texture": "kitTile"
+        },
+        {
+          "name": "Вертикальная плитка, ночь",
+          "color": "516079",
+          "texture": "kitTile"
+        },
+        {
+          "name": "Вертикальная плитка, глина",
+          "color": "b46550",
+          "texture": "kitTile"
+        },
+        {
+          "name": "Молочная глазурь",
+          "color": "fffdf8",
+          "texture": "glaze"
+        },
+        {
+          "name": "Серый кирпич",
+          "color": "918c88",
+          "texture": "glaze"
+        },
+        {
+          "name": "Орех",
+          "color": "a57554",
+          "texture": "veneer"
+        },
+        {
+          "name": "Светлый дуб",
+          "color": "cfaa80",
+          "texture": "veneer"
+        }
+      ]
+    },
+    "tile": {
+      "label": "Плитка кухни и прихожей",
+      "section": "Кухня",
+      "choices": [
+        {
+          "name": "Базальт",
+          "color": "878589",
+          "texture": "tile"
+        },
+        {
+          "name": "Тёплый бетон",
+          "color": "b7aca1",
+          "texture": "tile"
+        },
+        {
+          "name": "Светлая глина",
+          "color": "e1cec1",
+          "texture": "tile"
+        },
+        {
+          "name": "Тёмный микроцемент",
+          "color": "625d61",
+          "texture": "mineral"
+        },
+        {
+          "name": "Песочный микроцемент",
+          "color": "cdbfb1",
+          "texture": "mineral"
+        },
+        {
+          "name": "Серый микроцемент",
+          "color": "969399",
+          "texture": "mineral"
+        }
+      ]
+    },
+    "shade": {
+      "label": "Плафоны над баром",
+      "section": "Кухня",
+      "choices": [
+        {
+          "name": "Воронёная сталь",
+          "color": "292a2f"
+        },
+        {
+          "name": "Сталь",
+          "color": "71747c"
+        },
+        {
+          "name": "Сатиновая бронза",
+          "color": "997154"
+        },
+        {
+          "name": "Медь",
+          "color": "a86546"
+        },
+        {
+          "name": "Жемчуг",
+          "color": "e1dcd6"
+        }
+      ]
+    },
+    "stool": {
+      "label": "Барные стулья",
+      "section": "Кухня",
+      "choices": [
+        {
+          "name": "Лён",
+          "color": "d4c7b9"
+        },
+        {
+          "name": "Кашемир",
+          "color": "b9aba1"
+        },
+        {
+          "name": "Тауп",
+          "color": "98877e"
+        },
+        {
+          "name": "Уголь",
+          "color": "39383c"
+        },
+        {
+          "name": "Деним",
+          "color": "536278"
+        },
+        {
+          "name": "Чернила",
+          "color": "36425a"
+        },
+        {
+          "name": "Коньяк",
+          "color": "a1694b"
+        },
+        {
+          "name": "Терракота",
+          "color": "985444"
+        },
+        {
+          "name": "Вино",
+          "color": "70323e"
+        },
+        {
+          "name": "Жемчуг",
+          "color": "e1dcd6"
+        }
+      ]
+    },
+    "panel": {
+      "label": "Стена за кроватью",
+      "section": "Спальня",
+      "choices": [
+        {
+          "name": "Жемчуг",
+          "color": "e1dcd6"
+        },
+        {
+          "name": "Известь",
+          "color": "e9e3da"
+        },
+        {
+          "name": "Дымка",
+          "color": "c9c4c0"
+        },
+        {
+          "name": "Пепел",
+          "color": "aaa4a1"
+        },
+        {
+          "name": "Тауп",
+          "color": "98877e"
+        },
+        {
+          "name": "Сланец",
+          "color": "514e52"
+        },
+        {
+          "name": "Грозовое небо",
+          "color": "646674"
+        },
+        {
+          "name": "Глина",
+          "color": "ac7563"
+        },
+        {
+          "name": "Какао",
+          "color": "7c6157"
+        }
+      ]
+    },
+    "head": {
+      "label": "Изголовье",
+      "section": "Спальня",
+      "choices": [
+        {
+          "name": "Лён",
+          "color": "d4c7b9"
+        },
+        {
+          "name": "Кашемир",
+          "color": "b9aba1"
+        },
+        {
+          "name": "Тауп",
+          "color": "98877e"
+        },
+        {
+          "name": "Уголь",
+          "color": "39383c"
+        },
+        {
+          "name": "Деним",
+          "color": "536278"
+        },
+        {
+          "name": "Чернила",
+          "color": "36425a"
+        },
+        {
+          "name": "Коньяк",
+          "color": "a1694b"
+        },
+        {
+          "name": "Терракота",
+          "color": "985444"
+        },
+        {
+          "name": "Вино",
+          "color": "70323e"
+        },
+        {
+          "name": "Жемчуг",
+          "color": "e1dcd6"
+        }
+      ]
+    },
+    "blanket": {
+      "label": "Покрывало и подушка",
+      "section": "Спальня",
+      "choices": [
+        {
+          "name": "Терракота",
+          "color": "985444"
+        },
+        {
+          "name": "Вино",
+          "color": "70323e"
+        },
+        {
+          "name": "Чернила",
+          "color": "36425a"
+        },
+        {
+          "name": "Деним",
+          "color": "536278"
+        },
+        {
+          "name": "Уголь",
+          "color": "39383c"
+        },
+        {
+          "name": "Коньяк",
+          "color": "a1694b"
+        },
+        {
+          "name": "Шафран",
+          "color": "bc813d"
+        },
+        {
+          "name": "Кашемир",
+          "color": "b9aba1"
+        },
+        {
+          "name": "Жемчуг",
+          "color": "e1dcd6"
+        },
+        {
+          "name": "Какао",
+          "color": "7c6157"
+        }
+      ]
+    },
+    "office": {
+      "label": "Диван в кабинете",
+      "section": "Кабинет",
+      "choices": [
+        {
+          "name": "Лён",
+          "color": "d4c7b9"
+        },
+        {
+          "name": "Кашемир",
+          "color": "b9aba1"
+        },
+        {
+          "name": "Тауп",
+          "color": "98877e"
+        },
+        {
+          "name": "Уголь",
+          "color": "39383c"
+        },
+        {
+          "name": "Деним",
+          "color": "536278"
+        },
+        {
+          "name": "Чернила",
+          "color": "36425a"
+        },
+        {
+          "name": "Коньяк",
+          "color": "a1694b"
+        },
+        {
+          "name": "Терракота",
+          "color": "985444"
+        },
+        {
+          "name": "Вино",
+          "color": "70323e"
+        },
+        {
+          "name": "Жемчуг",
+          "color": "e1dcd6"
+        }
+      ]
+    },
+    "entry": {
+      "label": "Панели у зеркала",
+      "section": "Прихожая",
+      "choices": [
+        {
+          "name": "Уголь",
+          "color": "39383c"
+        },
+        {
+          "name": "Воронёная сталь",
+          "color": "292a2f"
+        },
+        {
+          "name": "Сланец",
+          "color": "514e52"
+        },
+        {
+          "name": "Чернила",
+          "color": "36425a"
+        },
+        {
+          "name": "Вино",
+          "color": "70323e"
+        },
+        {
+          "name": "Тауп",
+          "color": "98877e"
+        },
+        {
+          "name": "Кашемир",
+          "color": "b9aba1"
+        },
+        {
+          "name": "Жемчуг",
+          "color": "e1dcd6"
+        },
+        {
+          "name": "Сталь",
+          "color": "71747c"
+        }
+      ]
+    },
+    "bench": {
+      "label": "Банкетка",
+      "section": "Прихожая",
+      "choices": [
+        {
+          "name": "Лён",
+          "color": "d4c7b9"
+        },
+        {
+          "name": "Кашемир",
+          "color": "b9aba1"
+        },
+        {
+          "name": "Тауп",
+          "color": "98877e"
+        },
+        {
+          "name": "Уголь",
+          "color": "39383c"
+        },
+        {
+          "name": "Деним",
+          "color": "536278"
+        },
+        {
+          "name": "Чернила",
+          "color": "36425a"
+        },
+        {
+          "name": "Коньяк",
+          "color": "a1694b"
+        },
+        {
+          "name": "Терракота",
+          "color": "985444"
+        },
+        {
+          "name": "Вино",
+          "color": "70323e"
+        },
+        {
+          "name": "Жемчуг",
+          "color": "e1dcd6"
+        }
+      ]
+    },
+    "bath": {
+      "label": "Стены мокрых зон",
+      "section": "Санузлы",
+      "choices": [
+        {
+          "name": "Камень, дым",
+          "color": "898891",
+          "texture": "ashlar"
+        },
+        {
+          "name": "Камень, лён",
+          "color": "d1c5ba",
+          "texture": "ashlar"
+        },
+        {
+          "name": "Камень, сланец",
+          "color": "524f53",
+          "texture": "ashlar"
+        },
+        {
+          "name": "Цемент, песок",
+          "color": "c6b7a5",
+          "texture": "cement"
+        },
+        {
+          "name": "Цемент, олово",
+          "color": "827d81",
+          "texture": "cement"
+        },
+        {
+          "name": "Цемент, индиго",
+          "color": "414d68",
+          "texture": "cement"
+        }
+      ]
+    },
+    "bathfloor": {
+      "label": "Пол в санузлах",
+      "section": "Санузлы",
+      "choices": [
+        {
+          "name": "Терраццо, молоко",
+          "color": "eae3db",
+          "texture": "mosaic"
+        },
+        {
+          "name": "Терраццо, пепел",
+          "color": "aaa9b1",
+          "texture": "mosaic"
+        },
+        {
+          "name": "Терраццо, глина",
+          "color": "c09a8c",
+          "texture": "mosaic"
+        },
+        {
+          "name": "Плитка, графит",
+          "color": "565557",
+          "texture": "honed"
+        },
+        {
+          "name": "Плитка, травертин",
+          "color": "b8a795",
+          "texture": "honed"
+        }
+      ]
+    }
+  }
+}
