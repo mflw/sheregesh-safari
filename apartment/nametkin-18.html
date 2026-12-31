@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Nametkin 18</title>
+<style>body{margin:0;background:#28231f;color:#fff4e3;font:15px system-ui;display:grid;place-items:center;min-height:100dvh;text-align:center;padding:0 12px}h1{font:400 32px Georgia,serif}progress{accent-color:#e8c394;width:200px}button{padding:10px 20px;border-radius:20px;border:none}</style></head>
+<body><main><h1>Nametkin 18</h1><progress max="2" id="bar"></progress><p id="status">Загружаем квартиру…</p><button hidden id="again" onclick="location.reload()">Попробовать ещё раз</button></main>
+<script>
+function patch18(s){
+ const rep=(a,b)=>{if(!s.includes(a))throw Error('Missing: '+a.slice(0,100));s=s.replace(a,b)};
+ const span=(a,b,v)=>{const i=s.indexOf(a),j=s.indexOf(b,i);if(i<0||j<0)throw Error('Missing span '+a);s=s.slice(0,i)+v+s.slice(j)};
+ s=s.replaceAll('Nametkin 17','Nametkin 18').replaceAll('Версия 17','Версия 18').replaceAll('/ &nbsp; 17','/ &nbsp; 18');
+ span('  // Paired glazed leaves inside the study.','  // Internal window above the sofa.',`  // Solid double doors with veneered faces and lever handles.
+  const metal=0x493a31, bronze=0x8c6948;
+  const sash=(x,y,z,w,h,d)=>box(x,y,z,w,h,d,metal,'flat',3,.37);
+  only(compact,()=>{
+    for(const x of [4.326,5.944]){
+      colored('doors',()=>wood(x,1.249,3.29,.046,2.498,.127));
+      for(const y of [.23,1.24,2.24])cyl(x<5?4.355:5.915,y,3.229,.011,.111,brass,3)
+    }
+    colored('doors',()=>wood(5.135,2.505,3.29,1.664,.052,.127));
+  });
+  for(const side of [1,-1]){
+    const start=nv+count,axis=side===1?4.355:5.915,mid=axis+side*.389;
+    colored('doors',()=>wood(mid,1.24,3.246,.742,2.454,.046));
+    for(const face of [-1,1]){
+      const z=3.246+face*.0235;
+      for(const y of [.26,1.02,2.21]){
+        box(mid,y,z,.672,.003,.0015,0x76513e,'flat');
+        colored('doors',()=>wood(mid,y-.004,z,.672,.002,.0015));
+      }
+      const x=axis+side*.649;
+      tube([x,1.04,z],[x,1.04,z+face*.009],.025,brass,3,18);
+      bar([x,1.04,z+face*.009],[x,1.04,z+face*.049],.009,brass);
+      bar([x,1.04,z+face*.049],[x-side*.113,1.04,z+face*.049],.010,brass);
+    }
+    rule(s=>s.compact?{rotate:side*Math.PI*.5*s.doors[0],x:axis,z:3.246,hinge:true}:false,[start,nv+count])
+  }
+`);
+ rep('roller17(0,1.77,0);roller17(1,4.744,1);roller17(2,5.526,-1);','roller17(0,1.77,0);');
+ span('<dialog id="blinds17"','<dialog id="mood"',`<dialog id="blinds17" aria-labelledby="name17">
+ <div class="row"><h1 id="name17">Штора окна</h1><button class="close" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+ <div id="pane17">
+  <div class="choice17"><button id="raise17">Поднять штору</button><button id="lower17">Опустить штору</button></div>
+  <div class="sliders17"><div><label for="roll17a">Окно</label><input id="roll17a" type="range" min="0" max="100" step="1" value="0"><output id="out17a" for="roll17a"></output></div></div>
+  <div class="hint">100 % — штора опущена.</div>
+ </div>
+ <p id="solidHint18" hidden>Двери глухие. Для приватности достаточно закрыть обе створки.</p>
+ <button id="privacy17">Закрыть двери</button>
+ </dialog>
+ `);
+ span('  function pane17(s){','  function actions15()',`  function pane17(s){return s.compact&&s.flipped&&!s.nursery&&s.innerWindow}
+  function isPrivate17(){return E.doors[0]===0&&(!pane17(E)||E.targets17[0]===1)}
+  function sync17(){
+    const pane=pane17(E);
+    z('name17').textContent=E.nursery?'Двери детской':'Двери и штора окна';
+    z('pane17').hidden=!pane;z('solidHint18').hidden=pane;
+    const p=Math.round(E.targets17[0]*100);
+    z('roll17a').value=String(p);z('out17a').textContent=p+' %';
+    for(const [id,v] of [['raise17',0],['lower17',1]])z(id).setAttribute('aria-pressed',String(E.targets17[0]===v));
+    z('privacy17').textContent=isPrivate17()?'Открыть двери и поднять штору':pane?'Закрыть двери и опустить штору':'Закрыть двери';
+    if(!pane&&isPrivate17())z('privacy17').textContent='Открыть двери';
+  }
+  function move17(amount){
+    if(pane17(E)){E.targets17[0]=amount;if(ti)E.shades17[0]=amount}
+    sync17();gt()
+  }
+  function advance17(t){
+    const delta=E.targets17[0]-E.shades17[0];
+    if(!delta)return false;
+    const step=t*.85;
+    E.shades17[0]=Math.abs(delta)<=step||ti?E.targets17[0]:E.shades17[0]+Math.sign(delta)*step;
+    gt();return true
+  }
+  function init17(){
+    z('blindMenu17').onclick=z('shade17').onclick=()=>{
+      if(!E.compact)return;
+      Br(1);sync17();Fn('blinds17')
+    };
+    z('raise17').onclick=()=>move17(0);
+    z('lower17').onclick=()=>move17(1);
+    z('roll17a').oninput=()=>move17(+z('roll17a').value/100);
+    z('privacy17').onclick=()=>{
+      Br(1);
+      const closing=!isPrivate17(),end=closing?0:1;
+      let blocked=E.doors[0]!==end&&!ju(Te,E,0,end);
+      if(blocked&&!Ke&&E.z<3.246&&E.x>4.29&&E.x<5.98){
+        const x=5.135,z0=2.57;
+        const safe=ju(Te,{...E,x,z:z0},0,end)&&Array.from({length:26},(_,j)=>(j+1)/26)
+          .every(t=>bn.free(E.x+t*(x-E.x),E.z+t*(z0-E.z)));
+        if(safe){E.x=x;E.z=z0;E.detail15=null;blocked=false;Cs()}
+      }
+      move17(+closing);z('blinds17').close();
+      if(blocked){
+        const note=z('alertDoor');clearTimeout(Or);
+        note.textContent='Отойди на шаг от створок и нажми кнопку двери.';note.hidden=false;
+        Or=setTimeout(()=>note.hidden=true,3200)
+      }else if(E.doors[0]!==end)Mc(0);
+    }
+  }
+`);
+ s=s.replaceAll('Шторы кабинета','Двери и штора окна').replaceAll('Шторы детской','Двери детской');
+ s=s.replace('Отрегулируй высоту каждого полотна или закрой обе двери вместе со шторами.', 'Регулируй высоту шторы внутреннего окна и закрывай глухие двери. При необходимости штора окна опускается вместе с закрытием дверей.');
+ return s
+}
+
+(async()=>{try{
+ let count=0;
+ const parts=await Promise.all([1,2].map(async n=>{
+  const response=await fetch('nametkin-17-part-'+n+'.txt');
+  if(!response.ok) throw Error('HTTP '+response.status);
+  const bytes=await response.arrayBuffer();
+  if(bytes.byteLength!==[0,8953849,8956534][n])throw Error('Incomplete file');
+  document.getElementById('bar').value=++count;return new TextDecoder().decode(bytes);
+ }));
+ const html=patch18(parts.join(''));
+ document.open();document.write(html);document.close();
+}catch(error){document.getElementById('status').textContent='Загрузка прервалась. Проверь подключение к интернету.';document.getElementById('again').hidden=false;console.error(error)}}
+)();
+</script></body></html>
