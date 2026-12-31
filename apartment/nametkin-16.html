@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Nametkin 16</title>
+<style>body{margin:0;background:#28231f;color:#fff4e3;font:15px system-ui;display:grid;place-items:center;min-height:100dvh;text-align:center;padding:0 12px}h1{font:400 32px Georgia,serif}progress{accent-color:#e8c394;width:200px}button{padding:10px 20px;border-radius:20px;border:none}</style></head>
+<body><main><h1>Nametkin 16</h1><progress max="2" id="bar"></progress><p id="status">Загружаем квартиру…</p><button hidden id="again" onclick="location.reload()">Попробовать ещё раз</button></main>
+<script>
+(async()=>{try{
+ let count=0;
+ const parts=await Promise.all([1,2].map(async n=>{
+  const response=await fetch('nametkin-16-part-'+n+'.txt');
+  if(!response.ok) throw Error('HTTP '+response.status);
+  const bytes=await response.arrayBuffer();
+  if(bytes.byteLength!==[0,8949047,8951905][n])throw Error('Incomplete file');
+  document.getElementById('bar').value=++count;return new TextDecoder().decode(bytes);
+ }));
+ document.open();document.write(parts.join(''));document.close();
+}catch(error){document.getElementById('status').textContent='Загрузка прервалась. Проверь подключение к интернету.';document.getElementById('again').hidden=false;console.error(error)}}
+)();
+</script></body></html>
